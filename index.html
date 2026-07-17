@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanitha Gadge — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --surface: #121A2E;
+    --surface-2: #172140;
+    --text: #E7EAF2;
+    --muted: #8B93A9;
+    --teal: #45D9C0;
+    --amber: #F5A94E;
+    --line: #232C46;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before{
+    content:'';
+    position: fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+  a{ color: inherit; }
+  .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  section{ padding: 96px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:''; width: 22px; height:1px; background: var(--teal);
+  }
+  h1,h2,h3{ font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; }
+
+  /* ===== NAV ===== */
+  nav{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding: 18px 28px; }
+  .brand{ font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .brand span{ color: var(--teal); }
+  .navlinks{ display:flex; gap: 28px; list-style:none; font-family: var(--mono); font-size: 13px; }
+  .navlinks a{ color: var(--muted); text-decoration:none; transition: color .2s; }
+  .navlinks a:hover{ color: var(--teal); }
+  @media (max-width: 640px){ .navlinks{ display:none; } }
+
+  /* ===== HERO ===== */
+  .hero{ padding-top: 120px; padding-bottom: 80px; border-bottom: 1px solid var(--line); position: relative; overflow:hidden; }
+  .hero h1{ font-size: clamp(40px, 7vw, 68px); line-height: 1.05; max-width: 780px; }
+  .hero .role{
+    font-family: var(--mono); color: var(--amber); font-size: 15px;
+    margin-top: 22px; letter-spacing: 0.02em;
+  }
+  .hero p.lede{ max-width: 620px; color: var(--muted); margin-top: 22px; font-size: 16.5px; }
+  .hero-meta{ display:flex; flex-wrap:wrap; gap: 22px; margin-top: 36px; font-family: var(--mono); font-size: 13px; }
+  .hero-meta a{ text-decoration:none; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .2s, color .2s; }
+  .hero-meta a:hover{ color: var(--teal); border-color: var(--teal); }
+
+  .forecast-wrap{ margin-top: 64px; }
+  .forecast-caption{ font-family: var(--mono); font-size: 11.5px; color: var(--muted); display:flex; justify-content: space-between; margin-top: 10px; }
+  .forecast-caption .dot{ color: var(--teal); }
+  .forecast-caption .dash{ color: var(--amber); }
+
+  /* ===== SKILLS ===== */
+  .skill-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; margin-top: 40px; }
+  .skill-card{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .skill-card h3{ font-size: 15px; color: var(--teal); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; font-weight: 500; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-family: var(--mono); font-size: 12px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); padding: 5px 10px; border-radius: 6px; }
+
+  /* ===== CERTIFICATIONS ===== */
+  .cert-list{ margin-top: 36px; display:flex; flex-direction:column; gap: 14px; }
+  .cert{
+    display:flex; align-items:center; justify-content:space-between; gap: 20px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 24px; text-decoration:none; transition: border-color .2s, transform .2s;
+  }
+  .cert:hover{ border-color: var(--teal); transform: translateX(4px); }
+  .cert-left h3{ font-size: 16px; font-weight: 600; }
+  .cert-left p{ font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .cert-arrow{ font-family: var(--mono); color: var(--teal); font-size: 18px; flex-shrink:0; }
+
+  /* ===== PROJECTS ===== */
+  .project-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 22px; margin-top: 40px; }
+  .project-card{
+    background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+    padding: 26px; display:flex; flex-direction:column; gap: 14px; position:relative;
+  }
+  .project-card .tag{ font-family: var(--mono); font-size: 10.5px; letter-spacing:.06em; text-transform:uppercase; color: var(--amber); }
+  .project-card h3{ font-size: 18px; }
+  .project-card p{ color: var(--muted); font-size: 14px; }
+  .project-card .todo{
+    font-family: var(--mono); font-size: 12px; color: var(--teal); margin-top: auto;
+    border-top: 1px solid var(--line); padding-top: 14px;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .timeline{ margin-top: 40px; position:relative; padding-left: 26px; }
+  .timeline::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background: var(--line); }
+  .tl-item{ position:relative; padding-bottom: 34px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-26px; top:5px; width:9px; height:9px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--teal);
+  }
+  .tl-date{ font-family: var(--mono); font-size: 12px; color: var(--amber); }
+  .tl-item h3{ font-size: 17px; margin-top: 6px; }
+  .tl-item .tl-role{ font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .tl-item p{ margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 620px; }
+
+  /* ===== EDUCATION ===== */
+  .edu-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; margin-top: 36px; }
+  .edu-card{ background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .edu-card .tl-date{ display:block; margin-bottom: 8px; }
+  .edu-card h3{ font-size: 16px; }
+  .edu-card p{ font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+
+  /* ===== FOOTER ===== */
+  footer{ padding: 70px 0; text-align:center; }
+  footer h2{ font-size: clamp(28px, 5vw, 40px); }
+  footer p{ color: var(--muted); margin-top: 14px; }
+  .footer-links{ display:flex; justify-content:center; gap: 26px; margin-top: 32px; font-family: var(--mono); font-size: 13px; flex-wrap:wrap; }
+  .footer-links a{ text-decoration:none; color: var(--text); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .footer-links a:hover{ color: var(--teal); border-color: var(--teal); }
+  .fine{ margin-top: 60px; font-family: var(--mono); font-size: 11px; color: #56607A; }
+
+  @media (prefers-reduced-motion: reduce){ * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">vanitha<span>.gadge</span> ~/portfolio</div>
+    <ul class="navlinks">
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#certs">certifications</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Data Scientist · ML / DL / NLP / Computer Vision</div>
+    <h1>Vanitha Gadge</h1>
+    <div class="role">7+ years turning raw signal into decisions — forecasting, language, and vision models.</div>
+    <p class="lede">I build end-to-end ML systems: from exploratory analysis and feature engineering through deep learning, NLP, and computer vision models, deployed with Flask and CI/CD. Currently exploring LLMs, RAG systems, and fine-tuning with Langchain and Ollama.</p>
+    <div class="hero-meta">
+      <a href="mailto:vanithagadge06@gmail.com">vanithagadge06@gmail.com</a>
+      <a href="tel:+917093150060">+91-7093150060</a>
+      <a href="https://linkedin.com/in/vanitha-gadge" target="_blank" rel="noopener">linkedin.com/in/vanitha-gadge</a>
+      <a href="https://github.com/vanitha-spec" target="_blank" rel="noopener">github.com/vanitha-spec</a>
+    </div>
+
+    <div class="forecast-wrap">
+      <svg viewBox="0 0 1000 200" width="100%" height="auto" style="display:block;" aria-hidden="true">
+        <line x1="0" y1="150" x2="1000" y2="150" stroke="#232C46" stroke-width="1"/>
+        <!-- confidence band -->
+        <path d="M 620 118 C 700 100, 780 70, 860 40 L 860 130 C 780 150, 700 165, 620 155 Z" fill="#F5A94E" opacity="0.08"/>
+        <!-- historical (solid teal) -->
+        <path id="histPath" d="M 0 150 C 60 140, 100 160, 150 130 S 260 90, 320 110 S 420 150, 480 120 S 560 95, 620 118" fill="none" stroke="#45D9C0" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- forecast (dashed amber) -->
+        <path id="forePath" d="M 620 118 C 700 100, 780 70, 860 40 S 940 50, 1000 30" fill="none" stroke="#F5A94E" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+        <circle cx="620" cy="118" r="4.5" fill="#0B1120" stroke="#F5A94E" stroke-width="2"/>
+      </svg>
+      <div class="forecast-caption">
+        <span><span class="dot">●</span> observed</span>
+        <span>t = now</span>
+        <span><span class="dash">- -</span> forecast, 90% CI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">01 · Toolkit</div>
+    <h2 style="font-size: clamp(26px,4vw,34px);">What I work with</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Programming &amp; Statistics</h3>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Regression</span>
+          <span class="chip">Time Series</span><span class="chip">Forecasting</span><span class="chip">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Machine Learning &amp; Deep Learning</h3>
+        <div class="chip-row">
+          <span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">Keras</span>
+          <span class="chip">PyTorch</span><span class="chip">CNN / RNN / LSTM</span><span class="chip">Clustering</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>NLP</h3>
+        <div class="chip-row">
+          <span class="chip">BERT</span><span class="chip">Word2Vec</span><span class="chip">TF-IDF</span>
+          <span class="chip">NLTK</span><span class="chip">SpaCy</span><span class="chip">Hugging Face</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Computer Vision</h3>
+        <div class="chip-row">
+          <span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">Object Detection</span>
+          <span class="chip">Image Processing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>LLM &amp; GenAI</h3>
+        <div class="chip-row">
+          <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span>
+          <span class="chip">Mistral</span><span class="chip">Ollama</span><span class="chip">Gradio</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Deployment</h3>
+        <div class="chip-row">
+          <span class="chip">Flask</span><span class="chip">CI/CD</span><span class="chip">GitHub</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="eyebrow">02 · Verified</div>
+    <h2 style="font-size: clamp(26px,4vw,34px);">Certifications</h2>
+    <div class="cert-list">
+      <a class="cert" href="https://courses.cognitiveclass.ai/certificates/6bc66890808a/40edbd1e6eab628327db" target="_blank" rel="noopener">
+        <div class="cert-left">
+          <h3>Data Analysis with Python</h3>
+          <p>IBM / Cognitive Class · DA0101EN · Issued May 8, 2026</p>
+        </div>
+        <div class="cert-arrow">↗</div>
+      </a>
+      <a class="cert" href="https://courses.cognitiveclass.ai/certificates/7ef9a4eb30d24146a54984f0509fc919" target="_blank" rel="noopener">
+        <div class="cert-left">
+          <h3>Data Visualization with Python</h3>
+          <p>IBM / Cognitive Class · DV0101EN</p>
+        </div>
+        <div class="cert-arrow">↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 · Selected work</div>
+    <h2 style="font-size: clamp(26px,4vw,34px);">Projects</h2>
+    <p style="color:var(--muted); margin-top:14px; max-width:600px; font-size:14.5px;">
+      These three slots are placeholders — swap in your own repos so the skills above are backed by working code.
+    </p>
+    <div class="project-grid">
+      <div class="project-card">
+        <span class="tag">NLP</span>
+        <h3>Customer Review Sentiment Classifier</h3>
+        <p>Fine-tuned a BERT-based model to classify product review sentiment, with an N-gram/TF-IDF baseline for comparison.</p>
+        <div class="todo">→ replace with: github.com/vanitha-spec/your-repo</div>
+      </div>
+      <div class="project-card">
+        <span class="tag">Computer Vision</span>
+        <h3>Real-Time Object Detection</h3>
+        <p>YOLO + OpenCV pipeline for detecting and counting objects in a video stream, deployed behind a small Flask API.</p>
+        <div class="todo">→ replace with: github.com/vanitha-spec/your-repo</div>
+      </div>
+      <div class="project-card">
+        <span class="tag">LLM / RAG</span>
+        <h3>Document Q&amp;A Assistant</h3>
+        <p>Retrieval-augmented chatbot built with LangChain and Ollama (Llama2), served through a Gradio front end.</p>
+        <div class="todo">→ replace with: github.com/vanitha-spec/your-repo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">04 · Track record</div>
+    <h2 style="font-size: clamp(26px,4vw,34px);">Experience</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Mar 2025 — Jan 2026</div>
+        <h3>World Network Services</h3>
+        <div class="tl-role">Senior Associate · Hyderabad</div>
+        <p>Primary point of contact bridging technical teams and business users; managed incidents end-to-end via Jira and Zendesk.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Apr 2023 — Mar 2024</div>
+        <h3>Intouch CX India</h3>
+        <div class="tl-role">Senior Associate · Hyderabad</div>
+        <p>Supported the Walmart-US e-commerce platform — order status, billing, returns, and refund processing.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oct 2021 — Mar 2023</div>
+        <h3>Tech Mahindra</h3>
+        <div class="tl-role">Sr. Technical Associate · Hyderabad</div>
+        <p>Fisher&amp;Paykel e-commerce project — promotions, billing, rebates and tax detail integration. Coordinated L1/L2 support, QA, and stakeholders.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Feb 2018 — Sep 2021</div>
+        <h3>Wipro Ltd.</h3>
+        <div class="tl-role">Senior Associate · Hyderabad</div>
+        <p>Belong Incorporated — telecom and networking project testing electrical/electronic appliance products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">05 · Education</div>
+    <h2 style="font-size: clamp(26px,4vw,34px);">Academic background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="tl-date">2023 — 2025</span>
+        <h3>JNTUH University of Sultanpur</h3>
+        <p>Master's in AI &amp; Data Science (AI&amp;DS)</p>
+      </div>
+      <div class="edu-card">
+        <span class="tl-date">2011 — 2015</span>
+        <h3>Ellenki College of Engineering</h3>
+        <p>B.Tech — Computer Science Engineering · Hyderabad</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">06 · Get in touch</div>
+    <h2>Let's build something with the data.</h2>
+    <p>Open to Data Science, ML Engineering, and NLP/CV roles.</p>
+    <div class="footer-links">
+      <a href="mailto:vanithagadge06@gmail.com">Email</a>
+      <a href="tel:+917093150060">Call</a>
+      <a href="https://linkedin.com/in/vanitha-gadge" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/vanitha-spec" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="fine">Built from resume data · replace project placeholders with real repo links before publishing</div>
+  </div>
+</footer>
+
+</body>
+</html>
